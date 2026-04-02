@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tugas Algoritma</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #ff9ecf, #ffc1e3, #ffe4f2);
+    min-height: 100vh;
+    padding: 25px;
+    color: #5a3e4d;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.header h1 {
+    font-size: 34px;
+    background: linear-gradient(to right, #ff4fa3, #ff89c2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.header p {
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.header::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 3px;
+    margin: 12px auto 0;
+    background: linear-gradient(to right, #ff69b4, transparent);
+    border-radius: 10px;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: rgba(255,255,255,0.5);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 22px;
+    border: 1px solid rgba(255,255,255,0.7);
+    box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px) scale(1.02);
+}
+
+button {
+    background: linear-gradient(135deg, #ff4fa3, #ff89c2);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 12px;
+    color: white;
+    cursor: pointer;
+    margin-top: 10px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.07);
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ffb6d9;
+    margin-top: 10px;
+}
+
+.output {
+    margin-top: 15px;
+    background: rgba(255,255,255,0.7);
+    padding: 12px;
+    border-radius: 10px;
+    min-height: 50px;
+    white-space: pre-line;
+    max-height: 120px;
+    overflow-y: auto;
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.show {
+    animation: showResult 0.4s forwards;
+}
+
+.code-title {
+    margin-top: 15px;
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+pre {
+    margin-top: 5px;
+    background: #fff0f6;
+    color: #d63384;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    overflow-x: auto;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+@keyframes showResult {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+
+</head>
+<body>
+
+<div class="header">
+    <h1>💖 Tugas Algoritma 💖</h1>
+    <p><strong>Aesa Agvie Fitriandhini | 2510701106</strong></p>
+</div>
+
+<div class="container">
+
+<div class="card">
+    <h2>✨ FizzBuzz</h2>
+    <button onclick="runFizzBuzz()">Jalankan</button>
+    <div class="output" id="fizzOutput"></div>
+
+    <div class="code-title">Code Python:</div>
+<pre>
+for i in range(1, 101):
+    if i % 3 == 0 and i % 5 == 0:
+        print("FizzBuzz")
+    elif i % 3 == 0:
+        print("Fizz")
+    elif i % 5 == 0:
+        print("Buzz")
+    else:
+        print(i)
+</pre>
+</div>
+
+<div class="card">
+    <h2>🌸 Konversi Hari</h2>
+    <input type="number" id="hari" placeholder="Masukkan jumlah hari">
+    <button onclick="convertHari()">Konversi</button>
+    <div class="output" id="hariOutput"></div>
+
+    <div class="code-title">Code Python:</div>
+<pre>
+hari = int(input("masukan jumlah hari: "))
+
+tahun = hari // 365
+sisa_hari = hari % 365
+
+bulan = sisa_hari // 30
+hari_sisa = sisa_hari % 30
+</pre>
+</div>
+
+</div>
+
+
+<script>
+function runFizzBuzz() {
+    let result = "";
+    for (let i = 1; i <= 100; i++) {
+        if (i % 3 === 0 && i % 5 === 0) result += "FizzBuzz ";
+        else if (i % 3 === 0) result += "Fizz ";
+        else if (i % 5 === 0) result += "Buzz ";
+        else result += i + " ";
+    }
+
+    let el = document.getElementById("fizzOutput");
+    el.classList.remove("show");
+    void el.offsetWidth;
+    el.innerText = result;
+    el.classList.add("show");
+}
+
+function convertHari() {
+    let hari = parseInt(document.getElementById("hari").value);
+    let el = document.getElementById("hariOutput");
+
+    if (isNaN(hari)) {
+        el.innerText = "Masukkan angka dulu ya 💕";
+        el.classList.add("show");
+        return;
+    }
+
+    let tahun = Math.floor(hari / 365);
+    let sisa = hari % 365;
+    let bulan = Math.floor(sisa / 30);
+    let hari_sisa = sisa % 30;
+
+    el.classList.remove("show");
+    void el.offsetWidth;
+
+    el.innerText =
+        "Tahun: " + tahun + "\n" +
+        "Bulan: " + bulan + "\n" +
+        "Hari: " + hari_sisa;
+
+    el.classList.add("show");
+}
+</script>
+
+</body>
+</html>
